@@ -179,8 +179,8 @@ output.csv         500 finished plans
 **You need** Python 3.12 or later and the challenge's `dataset/` folder at the repository root. The dataset belongs to HackerRank and is not included, so the pipeline and most tests will not run without it.
 
 ```bash
-git clone https://github.com/RashiSingh1/orchestrate-campaign-agent.git
-cd orchestrate-campaign-agent
+git clone https://github.com/RashiSingh1/Multimodal-Marketing-Campaign-Agent.git
+cd Multimodal-Marketing-Campaign-Agent
 python -m pip install -r code/requirements.txt
 ```
 
