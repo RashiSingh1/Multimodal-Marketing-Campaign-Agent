@@ -1,149 +1,231 @@
-# HackerRank Orchestrate - December 2026
+# Campaign planning implementation
 
-## Are the Campaigns Working?
+## Runtime
 
-Build an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
+The implementation uses Python 3.12. The default pipeline requires
+`python-dotenv` to load optional local configuration; Gemini support is
+optional and needs a local API key. `evaluation/usage_report.md` states whether a
+model took part in the run behind the current `output.csv`.
 
-Across 30 client campaigns, decide which ads to fund, where to run them, and how much to spend. Use each client’s goal, the metric they need to protect, and the evidence available at the decision date.
-
-Inspect the copy, image, or video when it could change your recommendation. Use completed A/B comparisons to explain what the evidence supports, or propose a future test when the client needs more evidence.
-
-Read [`problem_statement.md`](./problem_statement.md) for the complete challenge contract.
-
----
-
-## Quick Start
-
-Clone the repository and open it at the root.
-
-```bash
-git clone https://github.com/interviewstreet/hackerrank-orchestrate-december26.git
-cd hackerrank-orchestrate-december26
-```
-
-Start your AI coding tool from the repository root. Follow the per-turn logging format in [`AGENTS.md`](./AGENTS.md).
-
-Build your agent and evaluator in `code/`. Use the Python starter files or another language, and document your setup and run commands in your solution README.
-
-- Read the supplied files in `dataset/` and use the sample requests and worked plans to check your implementation.
-- Generate one campaign plan for each request in `dataset/marketing_requests.csv`. Write the generated file to `output.csv` in the repository root.
-- Run your evaluator on the agent traces for the scored requests and include the results in `code.zip`.
-
-After implementing the Python starter, run it with the command below.
-
-```bash
-python3 code/main.py
-```
-
-The blank template at [`dataset/output.csv`](./dataset/output.csv) shows the required header. Submit the `output.csv` generated at the repository root.
-
----
-
-## Dataset
-
-The supplied performance figures are synthetic. Each request is a separate client decision from the campaign archive. Use `case_id` to find the evidence for that request and `campaign_id` to find the shared brief.
-
-| File or folder | Contents |
-| --- | --- |
-| [`marketing_requests.csv`](./dataset/marketing_requests.csv) | 500 scored requests with decision dates, budgets, and metric rules |
-| [`sample_marketing_requests.csv`](./dataset/sample_marketing_requests.csv) | 37 sample requests |
-| [`sample_output.csv`](./dataset/sample_output.csv) | 37 worked plans matched to the sample requests by `case_id` |
-| [`campaign_briefs/`](./dataset/campaign_briefs/) | Goals, target audiences, success criteria, budgets, and deadlines for 30 campaigns |
-| [`ads.sqlite`](./dataset/ads.sqlite) | Client and competitor ad copy, call-to-action labels, and media paths |
-| [`media/`](./dataset/media/) | Creative assets referenced in the ad catalog |
-| [`case_scopes.sqlite`](./dataset/case_scopes.sqlite) | Markets, audiences, placements, eligibility, and scope caps |
-| [`delivery_report.sqlite`](./dataset/delivery_report.sqlite) | Ads that ran, delivery dates, impressions, engagement, and spend |
-| [`outcome_reports.sqlite`](./dataset/outcome_reports.sqlite) | Funnel counts and qualifying outcomes by reporting date |
-| [`secondary_reports.sqlite`](./dataset/secondary_reports.sqlite) | Secondary metric counts, denominators, and observation windows |
-| [`ad_limits.sqlite`](./dataset/ad_limits.sqlite) | Ad-specific spending and fulfillment limits |
-| [`ab_tests.sqlite`](./dataset/ab_tests.sqlite) | Completed A/B comparisons and the deliveries assigned to each arm |
-| [`video_segment_metrics.sqlite`](./dataset/video_segment_metrics.sqlite) | Playback and CTA engagement by timestamp range for selected videos |
-| [`output.csv`](./dataset/output.csv) | Blank submission template |
-
-See the [problem statement](problem_statement.md#input) for how to use the request fields and reporting cutoff.
-
----
-
-## Output
-
-Write `output.csv` with these columns in this exact order.
-
-```text
-case_id,allocations_json,unallocated_budget_usd,decision_metrics_json,creative_recommendations_json,comparisons_json,evidence_refs_json,rationale
-```
-
-Include exactly 500 data rows, one per scored `case_id`. Each plan gives the recommended ad variants, scopes, and amounts, plus the unallocated budget, supporting metrics and citations, and a brief rationale. Include a creative recommendation or A/B comparison where the request calls for one.
-
-Each `_json` column holds a JSON array of objects. Use `[]` for an empty array, `null` for a pending or undefined value, and `0` for a measured zero. Use the [JSON field guide](./dataset/output_json.md) as references.
-
----
-
-## Evaluation
-
-Scoring considers whether each plan uses eligible ads and placements, reconciles to the request budget, and supports the client’s objective and secondary limit. It also considers whether the metrics, creative recommendations, comparison findings or test proposals, citations, and rationale follow from the evidence available by `as_of`.
-
-Build and run an evaluator on your agent’s full scored run. Check how the agent retrieved evidence, reasoned about the available results, and reached its final decision. Include the following files in `code.zip`.
-
-```text
-evaluation/evaluation.md
-evaluation/usage_report.md
-```
----
-
-## Chat Transcript
-
-Keep an append-only `log.txt` beside `AGENTS.md`. Each turn should include `User Prompt`, `Agent Response Summary`, `Actions`, and `Context`. Mark any summaries, omissions, and redactions. Follow the [development transcript format](./AGENTS.md#development-transcript).
-
-Export the coding-agent sessions you used to build the solution into `agent-trace.zip`. Put it alongside `log.txt` at the root of `chat_transcript.zip`. Follow the [trace export instructions](./agent_trace_instructions.md).
-
-```text
-chat_transcript.zip
-├── log.txt
-└── agent-trace.zip
-```
-
----
-
-## Packaging and Submission
-
-| Item | Description |
-| --- | --- |
-| `code.zip` | Runnable agent, evaluator, and tools, plus prompts, dependencies, configuration templates, a solution README, scored agent traces, and both evaluation reports |
-| `output.csv` | Generated campaign plans for the 500 scored requests |
-| `chat_transcript.zip` | Development log and exported coding-agent session traces |
-
-Include setup instructions and commands to reproduce `output.csv` and the evaluator results in your solution README. Explain how your agent uses comparisons, how your evaluator reviews decisions, and any nondeterminism that affects reproducibility.
-
-From the repository root, archive the contents of `code/` so the reports land at `evaluation/evaluation.md` and `evaluation/usage_report.md` inside the ZIP. Follow the [Code ZIP instructions](SUBMISSION.md#code-zip) to exclude local files, and move any earlier `code.zip` aside before packaging.
-
-**macOS and Linux**
-
-```bash
-(cd code && zip -r ../code.zip . -x '__pycache__/*' '*/__pycache__/*' '.venv/*' '*/.venv/*' 'node_modules/*' '*/node_modules/*')
-```
-
-**Windows PowerShell**
+Install the declared dependencies from the repository root:
 
 ```powershell
-Compress-Archive -Path .\code\* -DestinationPath .\code.zip
+python -m pip install -r code/requirements.txt
 ```
 
-### Submit with Orchestrate MCP
+In the extracted code archive, use `python -m pip install -r requirements.txt`.
 
-1. Open the [December challenge](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working), click **Setup MCP**, and follow the instructions for your coding assistant. If prompted, sign in with the HackerRank account you registered with and authorize the connection.
-2. Open this repository in your assistant. When your solution is ready, ask **“Help me prepare my December Orchestrate submission.”** Your assistant can check the live requirements and help prepare `code.zip`, `output.csv`, and `chat_transcript.zip` using [SUBMISSION.md](SUBMISSION.md).
-3. Review the files, then ask **“Upload my prepared files and ask me before final submission.”** Check the file list and any warnings before confirming. After final submission, complete the AI interview before its deadline.
+From the repository root, run the focused/regression suite and compilation
+check with:
 
-You can also upload directly on the challenge page. See [Step 3 · Submit your work](https://help.hackerrank.com/articles/3728112689-hackerrank-orchestrate?lang=en#step-3-submit-your-work) for both options.
+```powershell
+python -m unittest discover -s code/tests -v
+python -m compileall -q code
+```
 
-## Current validation status
+The archive contains these solution files at its root. When running an
+extracted archive beside the supplied `dataset/`, use `python main.py`.
 
-As of 2026-12-28 the pipeline matches all 37 worked samples on allocations,
-unallocated budgets, and all 270 metrics. The scored run funded 455 of 500
-requests before any human sign-off, and 458 after the owner reviewed 4 of 84 ads
-in [`clearance-review.html`](./code/evaluation/clearance-review.html). Ads not
-reviewed stay unfunded. `python code/run_all.py` prints the current numbers.
+The sample pipeline can be run without touching the scored request file:
 
-The live Gemini check passed on 2026-12-27. Results, limitations, and commands are
-in [`code/IMPLEMENTATION_REPORT.md`](./code/IMPLEMENTATION_REPORT.md), and setup
-is in [`code/README.md`](./code/README.md).
+```powershell
+python code/main.py --requests dataset/sample_marketing_requests.csv --output "$env:TEMP\campaign-sample-output.csv"
+```
+
+The main entry point defaults to `dataset/marketing_requests.csv` and writes
+`output.csv` at the repository root. Add `--trace-dir <new-directory>` to
+write one JSON trace per request from the same run. Each trace records the
+request, brief, retrieved evidence, metrics, allocation, recommendations,
+output row, and internal evaluator verdict. Trace directories must not
+already exist.
+An existing CSV can be reevaluated with:
+
+```powershell
+$env:PYTHONPATH = "code"
+python -m evaluation.main --output output.csv --requests dataset/marketing_requests.csv
+```
+
+The pipeline keeps request order, validates each row against retrieved
+evidence and deterministic metrics, checks the CSV round trip, and only then
+replaces its requested output path. `evaluation/evaluator.py` renders one
+verdict per case with the evidence cutoff, metric statuses/values, decision,
+budget, recommendations, and cited source IDs.
+
+From the repository root, reproduce the scored output with:
+
+```powershell
+python code/main.py
+```
+
+To regenerate the per-case report after the output run:
+
+```powershell
+$env:PYTHONPATH = "code"
+python -m evaluation.main --output output.csv --requests dataset/marketing_requests.csv --report code/evaluation/evaluation.md
+```
+
+## Architecture
+
+```text
+request
+  |-- model-driven evidence agent (optional, run first with investigate.py)
+  |     Gemini picks tools -> tool results -> ... -> submit_findings
+  |     check_findings drops unsupported claims; the rest is saved per case
+  |
+  '-- fixed evidence steps -> metrics -> constraints + approval gate -> allocation
+                                                                          |
+        saved findings add advice, tests, and review questions only ----> |
+                                                                          v
+              recommendations -> validator, auditor, funding audit -> output.csv
+```
+
+Python code makes every budget decision. No model output reaches the allocator.
+
+## Model-driven evidence gathering
+
+```powershell
+python code/investigate.py --limit 5   # try 5 cases
+python code/investigate.py             # all remaining cases; stop and resume freely
+python code/run_all.py --package       # rebuild output.csv with the findings
+```
+
+- **Provider.** Groq if `.env` has `GROQ_API_KEY`, otherwise Gemini. Force one with
+  `--provider`. `--check` sends one tiny request to test the key. Groq cannot watch
+  video, so a video is reported as not inspected. `GROQ_MODEL` sets the model;
+  the default can read images, and `openai/gpt-oss-120b` cannot.
+- **Tools.** The model gets eleven tools and decides which to call, on which ads
+  and scopes, and when to stop. Definitions and instructions are in
+  `agent/prompts.py`. The loop is in `agent/evidence_agent.py`.
+- **Checks.** A finding is kept only if its source IDs came back from tools the
+  model called, its numbers appear in those results, and it promises no future
+  performance. Everything dropped is recorded with the reason.
+- **Replay.** Findings are saved in `evaluation/model_runs/`, one file per case,
+  with tool calls, model name, and tokens. `main.py` reuses them only while the
+  request, evidence, and prompts are unchanged, so the CSV is reproducible.
+- **No model.** The plan uses the fixed steps and the trace says `not_run`.
+
+## Creative approval gate
+
+A client's signed placement note (`ad_limits.reason`, dated by `effective_on` and
+`reported_on`) is the approval. There is no other approval table.
+
+| Situation | Status | Funding |
+| --- | --- | --- |
+| Signed note in force, and the served ad matches its terms | Met | Allowed if every other rule passes |
+| The ad contradicts the terms | Not met | Blocked |
+| Note is provisional, not in force yet, or conflicts with another | Awaiting a person | Blocked |
+| No evidence of what the served ad shows, or the ad changed | Awaiting a person | Blocked |
+
+Whether an ad matches is a question of fact. The answer comes from
+`analysis/creative_evidence.json`: observations an AI assistant recorded from the
+files, tied to the exact copy, button, asset bytes, and played window. A person
+can confirm or overrule any of them in `evaluation/clearance-review.html`, which
+downloads a new `analysis/human_clearances.json`. A person's decision wins.
+
+Notes that name the approved creative ("Placement approval requires ...") are
+matched against the ad catalog.
+
+## Gemini setup
+
+The default run makes no model calls. To turn Gemini on, copy `.env.example` to
+`.env` at the repository root and set the values there.
+
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Your key |
+| `ENABLE_GEMINI_CREATIVE_ANALYSIS` | `true` to allow calls in normal runs |
+| `GEMINI_MODEL` | Primary model. Default `gemini-3.8-flash` |
+| `GEMINI_SECONDARY_MODEL` | Second model. Default `gemini-3.5-flash-lite` |
+| `CREATIVE_MODEL_CHAIN` | Optional full chain, replaces the two above |
+| `GEMINI_MAX_API_CALLS`, `GEMINI_MAX_RETRIES` | Limits per model |
+| `GEMINI_REQUEST_TIMEOUT_SECONDS`, `GEMINI_VIDEO_TIMEOUT_SECONDS`, `GEMINI_VIDEO_POLL_INTERVAL_SECONDS` | Waiting times |
+| `GEMINI_MAX_FILE_SIZE_MB`, `GEMINI_API_VERSION` | Upload limit and API version (`v1beta`) |
+| `CREATIVE_MODEL_CACHE_DIR`, `MODEL_PRICING_USD_PER_MTOK` | Saved answers and cost estimate |
+
+## Model routing
+
+- The primary model describes assets. If it fails, the second model is asked and
+  the fallback is recorded. No other model is ever substituted.
+- For a signed requirement, both models are asked. They count as two only if the
+  API names two different models in `model_version`. A missing name, the same
+  name, or a repeated response counts as no independence, and the result says so.
+- Both defaults are Google models. This is multi-model, not multi-provider.
+- Valid answers are saved in `code/.model_cache`. The evaluator replays them and
+  makes no calls. Model answers can vary, so delete the cache only for a new run.
+
+## Run everything
+
+```powershell
+python code/run_all.py            # tests, samples, scored run, audits, baselines
+python code/run_all.py --package  # the same, then build code.zip
+```
+
+It stops at the first failure. To check the finished files against each rule in
+the problem statement, or to read one plan:
+
+```powershell
+python code/check_agent.py
+python code/check_agent.py --case case_275
+```
+
+## Check Gemini live
+
+```powershell
+python code/live_check.py            # about 20 generation requests
+python code/live_check.py --reviews  # up to about 205 more
+```
+
+It starts with one short text request per model and stops there if either fails.
+Results go to `live-check-report.json`, without the key. Exit codes: 0 passed,
+1 a check failed, 2 not configured, 3 Google not reachable.
+
+## Usage and errors
+
+Generation, upload, polling, and deletion requests are counted separately, with
+input tokens and output tokens including thinking tokens. Responses without
+usable token counts are counted too, so a total is never quietly too low. See
+`evaluation/usage_report.md`.
+
+| Failure | What happens |
+| --- | --- |
+| Invalid key, missing model | No retry. The model is off for the rest of the run |
+| Rate limit, server error, network, timeout | Retried up to `GEMINI_MAX_RETRIES`, waiting 1, 2, 4, 8 s or the time Google asks for (at most 60 s) |
+| Malformed, incomplete, or empty reply | Rejected, second model asked |
+| Low confidence or disagreement | Unverified |
+| Upload fails or video processing takes too long | Error recorded, upload deleted |
+| Deletion fails | Counted and reported |
+
+No failure becomes a clearance.
+
+## Security
+
+`.env` is ignored by Git and must stay out of every ZIP. The code never prints
+the key and removes it from error text. Make ZIPs from a clean copy without
+`.env`, and list their contents before sharing.
+
+## How decisions are made
+
+- **Comparisons.** Completed tests are reported per arm. A change gets credit
+  only when the test isolates it and the assignment audit is clean. Otherwise
+  the plan proposes a clean single-change test. Proposed tests never affect
+  today's allocation.
+- **Allocation.** Placements that pass every check are ranked by the request's
+  objective and funded up to their caps. Block and reservation requests fund at
+  most one whole booking.
+- **Creative requirements.** See the approval gate above.
+- **Human review.** `decision/review.py` lists missing or conflicting approvals,
+  unconfirmed evidence, rules the code cannot read, and model questions. There is
+  no confidence score, because nothing exists to calibrate one.
+- **Direct answers.** `decision/answers.py` explains the decision in reply to the
+  question. It reads finished results and cannot change an amount.
+- **Evaluation.** `evaluation/evaluator.py` runs the output validator and a
+  separate auditor. `evaluation/source_check.py` repeats the hard rules in plain
+  SQL without importing project code. `evaluation/funding_audit.py` also rebuilds
+  what should have been funded, so a plan that withholds valid money fails.
+  `evaluation/baseline.py` compares the result with three simple baselines.
+
+## Status and limitations
+
+See [`IMPLEMENTATION_REPORT.md`](./IMPLEMENTATION_REPORT.md) for current results
+and limitations, and [`SETTLEMENT_SEMANTICS.md`](./SETTLEMENT_SEMANTICS.md) for
+the settlement rule.
