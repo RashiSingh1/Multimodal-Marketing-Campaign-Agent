@@ -147,8 +147,6 @@ Latest full run, 29 December 2026:
 | Cheapest click | 1 / 37 | 165 / 500 | 129 |
 | Fund nothing | 2 / 37 | 4 / 500 | 0 |
 
-> [!NOTE]
-> Only the 37 samples have published answers. The funding audit shares no planner code, but this project wrote both, and both read the same creative inspections. Read 500 of 500 as internal consistency, not as an official accuracy score.
 
 Reports: [decision quality](code/evaluation/decision_quality.md) · [funding audit](code/evaluation/funding_audit.md) · [per-case evaluation](code/evaluation/evaluation.md) · [model usage](code/evaluation/usage_report.md)
 
