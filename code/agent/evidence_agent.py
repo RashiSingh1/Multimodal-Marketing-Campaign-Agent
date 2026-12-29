@@ -1,17 +1,3 @@
-"""Let a model choose which evidence to gather, then check everything it says.
-
-The model sees a request and a set of read-only tools. It decides which to call,
-in what order, and when it has enough. Code runs each call, records it, and
-validates the findings: every ID must have come from a tool in this session,
-every number must appear in a tool result, and every ad must belong to the case.
-Whatever fails is dropped and logged.
-
-Findings never reach the allocator. They add creative recommendations, tests,
-cited claims, and review questions to a plan whose budget is already final.
-
-Finished investigations are saved, one file per case, so a scored run can be
-repeated and audited without calling the model again.
-"""
 
 from __future__ import annotations
 
@@ -44,7 +30,7 @@ from data.request_loader import MarketingRequest
 from decision.constraints import assess_placement_constraints
 
 RUNS_DIR = Path(__file__).resolve().parents[1] / "evaluation" / "model_runs"
-# Some models call one tool per turn, so this leaves room for two placements.
+
 LAST_TOOL_TURN = 11
 MAX_TURNS = 12
 MAX_TOOL_CALLS = 30
@@ -133,7 +119,6 @@ class CaseTools:
         self.ids.update(re.findall(r"\b[a-z]+(?:-[a-z]+)*_[0-9]+\b", text))
         self.numbers.update(_canonical(n) for n in _NUMBER.findall(text))
 
-    # Tools ---------------------------------------------------------------------
     def _list_placements(self) -> dict[str, object]:
         return {
             "as_of": self.request.as_of,
@@ -250,7 +235,6 @@ class CaseTools:
             "spend_cap_usd": rule.max_allocation_usd,
         }
 
-    # Lookups ---------------------------------------------------------------------
     def _reports(self, reports) -> list[dict[str, object]]:
         return [
             {**{k: v for k, v in r.record.items() if v is not None and k != "delivery_id"},
@@ -448,7 +432,6 @@ class EvidenceAgent:
         os.replace(temporary, path)
 
 
-# Validation ------------------------------------------------------------------------
 def check_findings(raw: Mapping[str, object], tools: CaseTools) -> tuple[dict[str, object], list[str]]:
     """Keep only findings that the session's tool results support."""
     raw = _plain(raw)
