@@ -208,19 +208,7 @@ python code/investigate.py --limit 5    # investigate five cases
 python code/run_all.py                  # rebuild the output with the findings
 ```
 
-## Limitations
 
-- **Little live model coverage.** One scored case so far. The benefit of model-led investigation has not been measured.
-- **Creative matching depends on recorded inspections.** A person can overrule any of them, but few have been reviewed.
-- **Grounding is partial.** The checks confirm that IDs and numbers are real, not that a record fully supports the claim.
-- **Saved findings can go stale.** Reuse checks the request, report IDs, and prompts, but not yet changes to report values, briefs, or assets.
-- **Creative quality is not scored.** Some recommendations are still generic.
-
-**Next:** content-based expiry for saved findings, claim-to-record checks, and a comparison with and without the model.
-
----
-
-<div align="center">
 
 ## Author
 
