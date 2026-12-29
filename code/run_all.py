@@ -1,11 +1,4 @@
-"""Run every check and rebuild the submission files with one command.
-
-    python code/run_all.py            tests, samples, scored run, evaluators
-    python code/run_all.py --package  the same, then build code.zip
-
-It makes no Gemini calls unless .env enables them. Only generated files are
-replaced. An earlier code.zip is renamed, not deleted.
-"""
+# Run every check and rebuild the submission files with one command.
 
 from __future__ import annotations
 
