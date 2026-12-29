@@ -1,16 +1,3 @@
-"""Check the Gemini integration with real API calls.
-
-Run from the repository root:
-
-    python code/live_check.py            about 20 generation requests
-    python code/live_check.py --reviews  also compare both models with the
-                                         recorded AI observations (up to about
-                                         205 more requests)
-
-It reads the key from ``.env`` and never prints or stores it. Results go to
-``live-check-report.json``, which is safe to share.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -73,8 +60,6 @@ class LiveCheck:
                     )
                 }}
             )
-
-    # Steps ----------------------------------------------------------------
     def connect(self, models: list[str]) -> bool:
         """One tiny text request per model. Stop here if either cannot answer."""
         ready = True
