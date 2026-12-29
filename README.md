@@ -1,231 +1,227 @@
-# Campaign planning implementation
+<div align="center">
 
-## Runtime
+# Multimodal AI-Powered Marketing Campaign Intelligence & Optimization Agent
 
-The implementation uses Python 3.12. The default pipeline requires
-`python-dotenv` to load optional local configuration; Gemini support is
-optional and needs a local API key. `evaluation/usage_report.md` states whether a
-model took part in the run behind the current `output.csv`.
+**Decides which ads to fund, where to run them, and how much to spend, and cites the record behind every decision.**
 
-Install the declared dependencies from the repository root:
+**Python 3.12 · Google Gemini · Groq · SQLite · pytest**
 
-```powershell
-python -m pip install -r code/requirements.txt
-```
+[Problem](#the-problem) · [Example](#one-decision-end-to-end) · [Architecture](#architecture) · [AI](#ai-capabilities) · [Results](#validation-results) · [Setup](#setup) · [Limitations](#limitations)
 
-In the extracted code archive, use `python -m pip install -r requirements.txt`.
+</div>
 
-From the repository root, run the focused/regression suite and compilation
-check with:
+---
 
-```powershell
-python -m unittest discover -s code/tests -v
-python -m compileall -q code
-```
+| 500 | 37 / 37 | 6,701 | 259 |
+| :---: | :---: | :---: | :---: |
+| budget requests planned | published sample allocations matched | source citations checked, 0 violations | automated tests passing |
 
-The archive contains these solution files at its root. When running an
-extracted archive beside the supplied `dataset/`, use `python main.py`.
+Built for the HackerRank Orchestrate challenge (December 2026), which covers 30 client campaigns.
 
-The sample pipeline can be run without touching the scored request file:
+## The problem
 
-```powershell
-python code/main.py --requests dataset/sample_marketing_requests.csv --output "$env:TEMP\campaign-sample-output.csv"
-```
+An agency must decide where each client's next dollar goes. The obvious answer is often wrong:
 
-The main entry point defaults to `dataset/marketing_requests.csv` and writes
-`output.csv` at the repository root. Add `--trace-dir <new-directory>` to
-write one JSON trace per request from the same run. Each trace records the
-request, brief, retrieved evidence, metrics, allocation, recommendations,
-output row, and internal evaluator verdict. Trace directories must not
-already exist.
-An existing CSV can be reevaluated with:
+- The ad with the cheapest clicks may not produce customers.
+- The cheapest result may break a second limit, such as returns or no-shows.
+- The newest number may still be open, and an open result is not a zero.
+- The best performer may not match the creative the client signed off.
 
-```powershell
-$env:PYTHONPATH = "code"
-python -m evaluation.main --output output.csv --requests dataset/marketing_requests.csv
-```
+This agent reads campaign briefs, eight SQLite databases, and the ad creatives. It returns a budget split, the metrics behind it, creative edits, A/B test designs, and citations. When the evidence does not support spending, it leaves the money unallocated and says why.
 
-The pipeline keeps request order, validates each row against retrieved
-evidence and deterministic metrics, checks the CSV round trip, and only then
-replaces its requested output path. `evaluation/evaluator.py` renders one
-verdict per case with the evidence cutoff, metric statuses/values, decision,
-budget, recommendations, and cited source IDs.
+## One decision, end to end
 
-From the repository root, reproduce the scored output with:
+Request `case_75` has $130 and two ads in the same market. Performance cannot separate them:
 
-```powershell
-python code/main.py
-```
+| Ad | Cost per attended demo | No-show rate (limit 20%) | What the artwork shows | Decision |
+| --- | ---: | ---: | --- | --- |
+| `ad_54` | $12.58 | 17.74% | Spend by team, project, or key | **Funded, $130** |
+| `ad_55` | $12.58 | 16.98% | Changes by provider and model | Blocked |
 
-To regenerate the per-case report after the output run:
-
-```powershell
-$env:PYTHONPATH = "code"
-python -m evaluation.main --output output.csv --requests dataset/marketing_requests.csv --report code/evaluation/evaluation.md
-```
+The client's signed placement note requires artwork with an **ownership breakdown**. Only `ad_54` has one. `ad_55` has the better no-show rate and still gets nothing, because approval is a hard rule.
 
 ## Architecture
 
+**The model gathers evidence and suggests ideas. Deterministic code decides the money.**
+
+```mermaid
+flowchart TB
+    REQ["Client request"]
+
+    subgraph SRC["Evidence sources, read-only"]
+        DB[("8 SQLite databases")]
+        BRIEF["Campaign briefs"]
+        MEDIA["Images and videos"]
+    end
+
+    subgraph AI["Model layer, optional"]
+        LOOP["Tool-calling agent<br/>Gemini or Groq"]
+        CHECK["Grounding checks<br/>IDs and numbers"]
+        SAVED[("Saved findings")]
+        LOOP --> CHECK --> SAVED
+    end
+
+    subgraph CORE["Deterministic core"]
+        RET["Evidence retrieval<br/>and settlement rules"]
+        MET["Metrics"]
+        GATE["Constraints and<br/>creative approval gate"]
+        ALLOC["Budget allocator"]
+        RET --> MET --> GATE --> ALLOC
+    end
+
+    REC["Recommendations<br/>and human-review items"]
+
+    subgraph QA["Validation"]
+        VAL["Output validator"]
+        AUD["Evidence auditor"]
+        FUND["SQL funding audit"]
+    end
+
+    OUT["output.csv and case traces"]
+
+    REQ --> RET
+    REQ --> LOOP
+    SRC --> RET
+    SRC --> LOOP
+    ALLOC --> REC
+    SAVED -. "advice only, never amounts" .-> REC
+    REC --> VAL --> OUT
+    REC --> AUD --> OUT
+    OUT --> FUND
+```
+
+The dotted line is the key design choice: no model output reaches the allocator.
+
+## Workflow
+
+1. **Load** the request, its evidence cutoff date, and the campaign brief.
+2. **Retrieve** scopes, deliveries, outcomes, limits, and tests for that case only.
+3. **Settle** each result: the latest report available at the cutoff counts, and open reports stay pending.
+4. **Measure** the primary metric and the client's second limit.
+5. **Gate** every placement on eligibility, limits, spend caps, and signed creative terms.
+6. **Allocate** by objective, up to each cap. Block and reservation requests are funded as whole bookings.
+7. **Recommend** creative edits and single-change A/B tests, with a decision rule for each test.
+8. **Validate** the plan against the source records before `output.csv` is replaced.
+
+## AI capabilities
+
+| Capability | How it works |
+| --- | --- |
+| **Model-chosen tools** | The model picks from 11 tools: ten read-only evidence tools, and one to submit findings. It chooses the calls, the arguments, and the order. |
+| **Multimodal inspection** | Asks a specific question about the real asset. Gemini handles images and video. Groq handles images. |
+| **Grounding checks** | A finding is dropped if its IDs or numbers did not come from a tool result, or if it promises future performance. |
+| **Two providers** | Gemini and Groq share the same prompts, tools, and checks. The Groq connector uses only the standard library. |
+| **Safe failure** | A failed or missing model never becomes an approval. The plan falls back to the deterministic steps and the trace says so. |
+| **Usage records** | Requests, tokens, model names, and tool sequences are saved for each investigated case. |
+
+**How much of this run used a model?** One of the 500 cases (`case_36`) was completed by a live model, Qwen 3.8 27B on Groq. It chose its own tools across 5 turns and used 26,075 tokens. The other 499 used the deterministic path, with creative observations an AI assistant had recorded beforehand. Free-tier quotas limited wider use.
+
+## Key features
+
+- **Approval as a hard constraint.** Missing, provisional, conflicting, or mismatched sign-offs block funding.
+- **No silent zeros.** An audit fails any plan that withholds budget the evidence supports.
+- **Honest A/B logic.** A creative element gets credit only when a completed test isolated it.
+- **Human review without fake confidence.** The agent lists concrete reasons to look, not an uncalibrated score.
+- **Traceable output.** Each scored case has a JSON trace from evidence to verdict.
+- **Exact money.** Budget arithmetic uses `Decimal`.
+
+## Validation results
+
+Latest full run, 29 December 2026:
+
+| Check | Result |
+| --- | --- |
+| Automated tests | 259 passed |
+| Published sample plans, budget allocation | **37 of 37 match** |
+| Rule check in plain SQL | 0 violations across 6,701 citations |
+| Funding audit, rebuilt from the databases | 500 of 500 agree |
+| Scored output | 496 cases funded, 4 justified zeros |
+| Budget placed | $63,054 of $70,136 |
+
+### Against simple baselines
+
+| Strategy | Sample plans matched | Agrees with funding audit | Cases with unauthorized funding |
+| --- | ---: | ---: | ---: |
+| **This agent** | **37 / 37** | **500 / 500** | **0** |
+| Lowest cost per outcome | 2 / 37 | 246 / 500 | 136 |
+| Cheapest click | 1 / 37 | 165 / 500 | 129 |
+| Fund nothing | 2 / 37 | 4 / 500 | 0 |
+
+> [!NOTE]
+> Only the 37 samples have published answers. The funding audit shares no planner code, but this project wrote both, and both read the same creative inspections. Read 500 of 500 as internal consistency, not as an official accuracy score.
+
+Reports: [decision quality](code/evaluation/decision_quality.md) · [funding audit](code/evaluation/funding_audit.md) · [per-case evaluation](code/evaluation/evaluation.md) · [model usage](code/evaluation/usage_report.md)
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Core | Python 3.12, mostly the standard library |
+| Data | SQLite, CSV, JSON |
+| AI | Google Gemini (`google-genai`), Groq chat API |
+| Testing | pytest, `unittest`, scripted clients, local HTTP stand-ins |
+
+## Project structure
+
 ```text
-request
-  |-- model-driven evidence agent (optional, run first with investigate.py)
-  |     Gemini picks tools -> tool results -> ... -> submit_findings
-  |     check_findings drops unsupported claims; the rest is saved per case
-  |
-  '-- fixed evidence steps -> metrics -> constraints + approval gate -> allocation
-                                                                          |
-        saved findings add advice, tests, and review questions only ----> |
-                                                                          v
-              recommendations -> validator, auditor, funding audit -> output.csv
+code/
+├── agent/         Orchestration, tool-calling agent, prompts
+├── data/          Request loading, evidence retrieval, settlement rules
+├── analysis/      Metrics, creative inspection, approval gate, model connectors
+├── decision/      Constraints, allocator, recommendations, human review
+├── validation/    Output contract checks
+├── evaluation/    Audits, baselines, reports, case traces
+├── tests/         Test suite
+├── main.py        Build output.csv
+├── investigate.py Run the model-driven agent
+└── run_all.py     Tests, samples, full run, and audits
+output.csv         500 finished plans
 ```
 
-Python code makes every budget decision. No model output reaches the allocator.
+## Setup
 
-## Model-driven evidence gathering
+**You need** Python 3.12 or later and the challenge's `dataset/` folder at the repository root. The dataset belongs to HackerRank and is not included, so the pipeline and most tests will not run without it.
 
-```powershell
-python code/investigate.py --limit 5   # try 5 cases
-python code/investigate.py             # all remaining cases; stop and resume freely
-python code/run_all.py --package       # rebuild output.csv with the findings
+```bash
+git clone https://github.com/RashiSingh1/orchestrate-campaign-agent.git
+cd orchestrate-campaign-agent
+python -m pip install -r code/requirements.txt
 ```
 
-- **Provider.** Groq if `.env` has `GROQ_API_KEY`, otherwise Gemini. Force one with
-  `--provider`. `--check` sends one tiny request to test the key. Groq cannot watch
-  video, so a video is reported as not inspected. `GROQ_MODEL` sets the model;
-  the default can read images, and `openai/gpt-oss-120b` cannot.
-- **Tools.** The model gets eleven tools and decides which to call, on which ads
-  and scopes, and when to stop. Definitions and instructions are in
-  `agent/prompts.py`. The loop is in `agent/evidence_agent.py`.
-- **Checks.** A finding is kept only if its source IDs came back from tools the
-  model called, its numbers appear in those results, and it promises no future
-  performance. Everything dropped is recorded with the reason.
-- **Replay.** Findings are saved in `evaluation/model_runs/`, one file per case,
-  with tool calls, model name, and tokens. `main.py` reuses them only while the
-  request, evidence, and prompts are unchanged, so the CSV is reproducible.
-- **No model.** The plan uses the fixed steps and the trace says `not_run`.
+**Run everything.** No API key is needed:
 
-## Creative approval gate
-
-A client's signed placement note (`ad_limits.reason`, dated by `effective_on` and
-`reported_on`) is the approval. There is no other approval table.
-
-| Situation | Status | Funding |
-| --- | --- | --- |
-| Signed note in force, and the served ad matches its terms | Met | Allowed if every other rule passes |
-| The ad contradicts the terms | Not met | Blocked |
-| Note is provisional, not in force yet, or conflicts with another | Awaiting a person | Blocked |
-| No evidence of what the served ad shows, or the ad changed | Awaiting a person | Blocked |
-
-Whether an ad matches is a question of fact. The answer comes from
-`analysis/creative_evidence.json`: observations an AI assistant recorded from the
-files, tied to the exact copy, button, asset bytes, and played window. A person
-can confirm or overrule any of them in `evaluation/clearance-review.html`, which
-downloads a new `analysis/human_clearances.json`. A person's decision wins.
-
-Notes that name the approved creative ("Placement approval requires ...") are
-matched against the ad catalog.
-
-## Gemini setup
-
-The default run makes no model calls. To turn Gemini on, copy `.env.example` to
-`.env` at the repository root and set the values there.
-
-| Variable | Purpose |
-| --- | --- |
-| `GEMINI_API_KEY` | Your key |
-| `ENABLE_GEMINI_CREATIVE_ANALYSIS` | `true` to allow calls in normal runs |
-| `GEMINI_MODEL` | Primary model. Default `gemini-3.8-flash` |
-| `GEMINI_SECONDARY_MODEL` | Second model. Default `gemini-3.5-flash-lite` |
-| `CREATIVE_MODEL_CHAIN` | Optional full chain, replaces the two above |
-| `GEMINI_MAX_API_CALLS`, `GEMINI_MAX_RETRIES` | Limits per model |
-| `GEMINI_REQUEST_TIMEOUT_SECONDS`, `GEMINI_VIDEO_TIMEOUT_SECONDS`, `GEMINI_VIDEO_POLL_INTERVAL_SECONDS` | Waiting times |
-| `GEMINI_MAX_FILE_SIZE_MB`, `GEMINI_API_VERSION` | Upload limit and API version (`v1beta`) |
-| `CREATIVE_MODEL_CACHE_DIR`, `MODEL_PRICING_USD_PER_MTOK` | Saved answers and cost estimate |
-
-## Model routing
-
-- The primary model describes assets. If it fails, the second model is asked and
-  the fallback is recorded. No other model is ever substituted.
-- For a signed requirement, both models are asked. They count as two only if the
-  API names two different models in `model_version`. A missing name, the same
-  name, or a repeated response counts as no independence, and the result says so.
-- Both defaults are Google models. This is multi-model, not multi-provider.
-- Valid answers are saved in `code/.model_cache`. The evaluator replays them and
-  makes no calls. Model answers can vary, so delete the cache only for a new run.
-
-## Run everything
-
-```powershell
-python code/run_all.py            # tests, samples, scored run, audits, baselines
-python code/run_all.py --package  # the same, then build code.zip
+```bash
+python code/run_all.py
 ```
 
-It stops at the first failure. To check the finished files against each rule in
-the problem statement, or to read one plan:
+**Read one decision:**
 
-```powershell
-python code/check_agent.py
-python code/check_agent.py --case case_275
+```bash
+python code/check_agent.py --case case_75
 ```
 
-## Check Gemini live
+**Use a model (optional).** Copy `code/.env.example` to `.env` at the repository root and add a Gemini or Groq key. Keep `ENABLE_GEMINI_CREATIVE_ANALYSIS=false` so that normal runs make no calls. Git ignores `.env`.
 
-```powershell
-python code/live_check.py            # about 20 generation requests
-python code/live_check.py --reviews  # up to about 205 more
+```bash
+python code/investigate.py --check      # one small request to test the key
+python code/investigate.py --limit 5    # investigate five cases
+python code/run_all.py                  # rebuild the output with the findings
 ```
 
-It starts with one short text request per model and stops there if either fails.
-Results go to `live-check-report.json`, without the key. Exit codes: 0 passed,
-1 a check failed, 2 not configured, 3 Google not reachable.
+## Limitations
 
-## Usage and errors
+- **Little live model coverage.** One scored case so far. The benefit of model-led investigation has not been measured.
+- **Creative matching depends on recorded inspections.** A person can overrule any of them, but few have been reviewed.
+- **Grounding is partial.** The checks confirm that IDs and numbers are real, not that a record fully supports the claim.
+- **Saved findings can go stale.** Reuse checks the request, report IDs, and prompts, but not yet changes to report values, briefs, or assets.
+- **Creative quality is not scored.** Some recommendations are still generic.
 
-Generation, upload, polling, and deletion requests are counted separately, with
-input tokens and output tokens including thinking tokens. Responses without
-usable token counts are counted too, so a total is never quietly too low. See
-`evaluation/usage_report.md`.
+**Next:** content-based expiry for saved findings, claim-to-record checks, and a comparison with and without the model.
 
-| Failure | What happens |
-| --- | --- |
-| Invalid key, missing model | No retry. The model is off for the rest of the run |
-| Rate limit, server error, network, timeout | Retried up to `GEMINI_MAX_RETRIES`, waiting 1, 2, 4, 8 s or the time Google asks for (at most 60 s) |
-| Malformed, incomplete, or empty reply | Rejected, second model asked |
-| Low confidence or disagreement | Unverified |
-| Upload fails or video processing takes too long | Error recorded, upload deleted |
-| Deletion fails | Counted and reported |
+---
 
-No failure becomes a clearance.
+<div align="center">
 
-## Security
+## Author
 
-`.env` is ignored by Git and must stay out of every ZIP. The code never prints
-the key and removes it from error text. Make ZIPs from a clean copy without
-`.env`, and list their contents before sharing.
-
-## How decisions are made
-
-- **Comparisons.** Completed tests are reported per arm. A change gets credit
-  only when the test isolates it and the assignment audit is clean. Otherwise
-  the plan proposes a clean single-change test. Proposed tests never affect
-  today's allocation.
-- **Allocation.** Placements that pass every check are ranked by the request's
-  objective and funded up to their caps. Block and reservation requests fund at
-  most one whole booking.
-- **Creative requirements.** See the approval gate above.
-- **Human review.** `decision/review.py` lists missing or conflicting approvals,
-  unconfirmed evidence, rules the code cannot read, and model questions. There is
-  no confidence score, because nothing exists to calibrate one.
-- **Direct answers.** `decision/answers.py` explains the decision in reply to the
-  question. It reads finished results and cannot change an amount.
-- **Evaluation.** `evaluation/evaluator.py` runs the output validator and a
-  separate auditor. `evaluation/source_check.py` repeats the hard rules in plain
-  SQL without importing project code. `evaluation/funding_audit.py` also rebuilds
-  what should have been funded, so a plan that withholds valid money fails.
-  `evaluation/baseline.py` compares the result with three simple baselines.
-
-## Status and limitations
-
-See [`IMPLEMENTATION_REPORT.md`](./IMPLEMENTATION_REPORT.md) for current results
-and limitations, and [`SETTLEMENT_SEMANTICS.md`](./SETTLEMENT_SEMANTICS.md) for
-the settlement rule.
+**Rashi Kumari**
