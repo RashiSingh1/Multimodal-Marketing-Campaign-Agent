@@ -1,19 +1,3 @@
-"""Let a model investigate cases: it picks the evidence tools for each request.
-
-    python code/investigate.py --check          one tiny request: key and model
-    python code/investigate.py --limit 5        try 5 cases first
-    python code/investigate.py                  every case that is not done yet
-    python code/investigate.py --cases case_71 case_249
-
-Findings are saved in code/evaluation/model_runs, one file per case. Stop at any
-time and run it again: finished cases are skipped and cost nothing. Afterwards
-run `python code/run_all.py --package` to build output.csv from the findings.
-
-It uses Groq if .env has GROQ_API_KEY, otherwise Gemini with GEMINI_API_KEY.
-Choose with --provider. GROQ_MODEL and GEMINI_MODEL set the model. It does not
-need ENABLE_GEMINI_CREATIVE_ANALYSIS, and it never changes a budget.
-"""
-
 from __future__ import annotations
 
 import argparse
