@@ -4,7 +4,7 @@
 
 **Decides which ads to fund, where to run them, and how much to spend, and cites the record behind every decision.**
 
-**Python 3.12 · Google Gemini · SQLite · pytest**
+**Python 3.12 · Google Gemini  · SQLite · pytest**
 
 [Problem](#the-problem) · [Example](#one-decision-end-to-end) · [Architecture](#architecture) · [AI](#ai-capabilities) · [Results](#validation-results) · [Setup](#setup) · [Limitations](#limitations)
 
@@ -55,7 +55,7 @@ flowchart TB
     end
 
     subgraph AI["Model layer, optional"]
-        LOOP["Tool-calling agent<br/>Gemini]
+        LOOP["Tool-calling agent<br/>Gemini "]
         CHECK["Grounding checks<br/>IDs and numbers"]
         SAVED[("Saved findings")]
         LOOP --> CHECK --> SAVED
@@ -110,11 +110,9 @@ The dotted line is the key design choice: no model output reaches the allocator.
 | **Model-chosen tools** | The model picks from 11 tools: ten read-only evidence tools, and one to submit findings. It chooses the calls, the arguments, and the order. |
 | **Multimodal inspection** | Asks a specific question about the real asset. Gemini handles images and video. |
 | **Grounding checks** | A finding is dropped if its IDs or numbers did not come from a tool result, or if it promises future performance. |
-| **Two providers** | Gemini share the same prompts, tools, and checks. The . |
 | **Safe failure** | A failed or missing model never becomes an approval. The plan falls back to the deterministic steps and the trace says so. |
 | **Usage records** | Requests, tokens, model names, and tool sequences are saved for each investigated case. |
 
-**How much of this run used a model?** One of the 500 cases (`case_36`) was completed by a live model, Qwen 3.8 27B on Groq. It chose its own tools across 5 turns and used 26,075 tokens. The other 499 used the deterministic path, with creative observations an AI assistant had recorded beforehand. Free-tier quotas limited wider use.
 
 ## Key features
 
@@ -156,7 +154,7 @@ Reports: [decision quality](code/evaluation/decision_quality.md) · [funding aud
 | --- | --- |
 | Core | Python 3.12, mostly the standard library |
 | Data | SQLite, CSV, JSON |
-| AI | Google Gemini (`google-genai`)|
+| AI | Google Gemini (`google-genai`) |
 | Testing | pytest, `unittest`, scripted clients, local HTTP stand-ins |
 
 ## Project structure
@@ -198,7 +196,7 @@ python code/run_all.py
 python code/check_agent.py --case case_75
 ```
 
-**Use a model (optional).** Copy `code/.env.example` to `.env` at the repository root and add a Gemini Keep `ENABLE_GEMINI_CREATIVE_ANALYSIS=false` so that normal runs make no calls. Git ignores `.env`.
+**Use a model (optional).** Copy `code/.env.example` to `.env` at the repository root and add a Gemini key. Keep `ENABLE_GEMINI_CREATIVE_ANALYSIS=false` so that normal runs make no calls. Git ignores `.env`.
 
 ```bash
 python code/investigate.py --check      # one small request to test the key
@@ -206,7 +204,7 @@ python code/investigate.py --limit 5    # investigate five cases
 python code/run_all.py                  # rebuild the output with the findings
 ```
 
-
+---
 
 ## Author
 
