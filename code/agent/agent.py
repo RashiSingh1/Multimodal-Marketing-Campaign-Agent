@@ -1,6 +1,3 @@
-
-"""Deterministic orchestration for a single campaign-planning request."""
-
 from __future__ import annotations
 
 import json
