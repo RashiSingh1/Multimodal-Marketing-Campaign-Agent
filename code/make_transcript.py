@@ -1,11 +1,3 @@
-"""Build agent-trace.zip and chat_transcript.zip from a Claude data export.
-
-    python code/make_transcript.py "C:\\path\\to\\claude-export.zip"
-
-Only conversations that mention this challenge are kept. API keys and email
-addresses are redacted. The existing agent-trace.zip is kept inside the new one.
-"""
-
 from __future__ import annotations
 
 import json
