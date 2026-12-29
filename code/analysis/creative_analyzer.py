@@ -1,10 +1,4 @@
 
-"""Optional Gemini-powered inspection of campaign image and video assets.
-
-This module only describes creative content. It never makes budget,
-performance, ROI, or funding decisions.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -24,12 +18,7 @@ from agent.prompts import (
     CREATIVE_REQUIREMENT_SCHEMA,
 )
 
-
-# Google limits gemini-2.5-* to projects that already used it, so a new key
-# cannot rely on the previous default. Override with GEMINI_MODEL.
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
-
-# A model sees pixels, not results. Text asserting measured lift is unsupported.
 _PERFORMANCE_CLAIM = re.compile(
     r"\b\d+(?:\.\d+)?\s*(?:%|percent|x)\s*(?:\w+\s+){0,3}"
     r"(?:lift|increase|more|higher|better|improvement|conversions?|clicks?|sales|roi)\b"
@@ -112,8 +101,7 @@ class GeminiCreativeAnalyzer:
         replay_only: bool = False,
     ) -> None:
         self.cache_dir = Path(cache_dir) if cache_dir is not None else None
-        # Replay answers from the saved cache and never calls the API, so a
-        # finished run can be re-evaluated without new cost or model drift.
+   
         self.replay_only = replay_only
         self.last_error: str | None = None
         self.last_uploaded_file: str | None = None
@@ -147,10 +135,9 @@ class GeminiCreativeAnalyzer:
         )
 
         self.client: Any | None = None
-        # Optional progress messages for a person watching a long run.
+
         self.notify: Callable[[str], None] | None = None
 
-        # Usage counters.
         self.api_calls = 0
         self.upload_calls = 0
         self.file_poll_calls = 0
@@ -164,7 +151,6 @@ class GeminiCreativeAnalyzer:
         self.cleanup_errors = 0
         self.responses_without_usage = 0
 
-        # In-memory cache: SHA-256 + model identifies an analysis.
         self._cache: dict[str, dict[str, Any]] = {}
 
         if self.enabled and self.api_key and not replay_only:
@@ -175,8 +161,7 @@ class GeminiCreativeAnalyzer:
                 self.client = genai.Client(
                     api_key=self.api_key,
                     http_options=types.HttpOptions(
-                        # The SDK default moved between major versions; Google
-                        # documents structured output under v1beta.
+             
                         api_version=(
                             os.getenv("GEMINI_API_VERSION", "").strip() or "v1beta"
                         ),
@@ -938,8 +923,7 @@ class GeminiCreativeAnalyzer:
                 "status": "success",
                 "asset": path.name,
                 "model": self.model,
-                # Google can route one model name to another, so keep the
-                # version that actually answered.
+      
                 "served_model": _text_or_none(response, "model_version"),
                 "response_id": _text_or_none(response, "response_id"),
                 "asset_sha256": content_hash,
@@ -968,7 +952,7 @@ class GeminiCreativeAnalyzer:
         finally:
             if uploaded_file is not None:
                 try:
-                    # Cleanup is counted but is never blocked by the request cap.
+  
                     self.file_delete_calls += 1
                     self.client.files.delete(name=uploaded_file.name)
                 except Exception:
