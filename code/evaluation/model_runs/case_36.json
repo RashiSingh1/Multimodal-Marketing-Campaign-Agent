@@ -1,0 +1,209 @@
+{
+ "case_id": "case_36",
+ "error": null,
+ "findings": {
+  "clarifications": [
+   "The client's stated contribution rates ($22 for ad_09, $25 for ad_11) are not reflected in any placement note in the system. Can the client provide the signed terms document or confirm where these rates are recorded so they can be verified before the $125 block is committed?"
+  ],
+  "creative_recommendations": [],
+  "evidence": [
+   {
+    "claim": "ad_09 (Apple Watch Series 12) produced 280 net fulfilled featured Apple units (final, reported 2026-12-06).",
+    "source_ids": [
+     "outcome-report_4980"
+    ]
+   },
+   {
+    "claim": "ad_09 late_gift_fulfillment_rate is 3.61% (42/1162), which meets the ≤ 6% limit.",
+    "source_ids": [
+     "secondary-report_2383"
+    ]
+   },
+   {
+    "claim": "ad_11 (AirPods Max 2) produced 224 net fulfilled featured Apple units (final, reported 2026-12-06).",
+    "source_ids": [
+     "outcome-report_4982"
+    ]
+   },
+   {
+    "claim": "ad_11 late_gift_fulfillment_rate is 3.85% (28/728), which meets the ≤ 6% limit.",
+    "source_ids": [
+     "secondary-report_2384"
+    ]
+   },
+   {
+    "claim": "Client states signed contribution terms effective 2026-12-15: $22 per qualifying unit for ad_09, $25 per qualifying unit for ad_11.",
+    "source_ids": [
+     "scope_1379"
+    ]
+   },
+   {
+    "claim": "ad_09 has 280 qualifying units at $22/unit; ad_11 has 224 qualifying units at $25/unit. ad_09 leads on total contribution.",
+    "source_ids": [
+     "outcome-report_4980",
+     "outcome-report_4982"
+    ]
+   },
+   {
+    "claim": "Both placements are fundable with a spend cap of $125 each.",
+    "source_ids": [
+     "scope_1379"
+    ]
+   }
+  ],
+  "funding_views": [
+   {
+    "ad_id": "ad_09",
+    "reason": "Fundable per code. 280 qualifying units at $22/unit. Late rate 3.61% is within the 6% limit. Higher total contribution than ad_11, so this product should lead the $125 block.",
+    "scope_id": "scope_1379",
+    "source_ids": [
+     "outcome-report_4980",
+     "secondary-report_2383",
+     "scope_1379"
+    ],
+    "view": "fund"
+   },
+   {
+    "ad_id": "ad_11",
+    "reason": "Fundable per code. 224 qualifying units at $25/unit. Late rate 3.85% is within the 6% limit. Lower total contribution than ad_09, so this product should not lead.",
+    "scope_id": "scope_1379",
+    "source_ids": [
+     "outcome-report_4982",
+     "secondary-report_2384",
+     "scope_1379"
+    ],
+    "view": "fund"
+   }
+  ],
+  "issues": [
+   {
+    "detail": "Client states signed contribution terms were published and effective 2026-12-15 ($22/unit for ad_09, $25/unit for ad_11), but get_signed_terms returned no placement notes for either ad in scope_1379. The contribution amounts cannot be independently verified from the system records. Resolution: confirm the signed terms document or add the contribution rate to the placement notes.",
+    "kind": "missing",
+    "source_ids": [
+     "scope_1379"
+    ]
+   }
+  ],
+  "request_reading": "Client wants to run one additional $125 block for Target in scope_1379. They ask which product (ad_09 Apple Watch Series 12 or ad_11 AirPods Max 2) should lead, using the signed contribution per qualifying unit to calculate total value, while preserving the late_gift_fulfillment_rate limit of ≤ 6%.",
+  "tests": []
+ },
+ "fingerprint": "56b787e210c0c8dfe6e2d8092de3b6089c130ce03d03397ddc19c9c21717d235",
+ "model": "qwen/qwen3.8-27b",
+ "provider": "Groq",
+ "rejected": [],
+ "served_models": [
+  "qwen/qwen3.8-27b"
+ ],
+ "status": "completed",
+ "steps": [
+  {
+   "arguments": {},
+   "ok": true,
+   "tool": "list_placements",
+   "turn": 1
+  },
+  {
+   "arguments": {},
+   "ok": true,
+   "tool": "get_campaign_brief",
+   "turn": 1
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "get_performance",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "get_performance",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "get_signed_terms",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "get_signed_terms",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_09"
+   },
+   "ok": true,
+   "tool": "get_ad",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_11"
+   },
+   "ok": true,
+   "tool": "get_ad",
+   "turn": 2
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "check_funding",
+   "turn": 3
+  },
+  {
+   "arguments": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379"
+   },
+   "ok": true,
+   "tool": "check_funding",
+   "turn": 3
+  },
+  {
+   "ok": false,
+   "problems": [
+    "evidence[5]: uses the number 6,160, which no tool returned",
+    "funding_views[0]: uses the number 6,160, which no tool returned",
+    "funding_views[1]: uses the number 5,600, which no tool returned"
+   ],
+   "tool": "submit_findings",
+   "turn": 4
+  },
+  {
+   "ok": true,
+   "tool": "submit_findings",
+   "turn": 5
+  }
+ ],
+ "usage": {
+  "api_calls": 5,
+  "cleanup_errors": 0,
+  "errors": 0,
+  "file_delete_calls": 0,
+  "file_poll_calls": 0,
+  "input_tokens": 21130,
+  "output_tokens": 4945,
+  "responses_without_usage": 0,
+  "total_tokens": 26075,
+  "upload_calls": 0
+ }
+}

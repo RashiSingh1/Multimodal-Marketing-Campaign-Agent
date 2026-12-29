@@ -1,0 +1,41 @@
+{
+  "stage": "2. Human-verified clearance",
+  "clearances": [
+    {
+      "case_id": "case_71",
+      "ad_variant_id": "ad_200",
+      "requirement": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+      "decision": "approved",
+      "verified_by": "rashi",
+      "verified_on": "2026-12-28",
+      "fingerprint": "7505c1614521b69e0f0539074b4223cc0af6e87b0f6bf88508eb470b0468726d"
+    },
+    {
+      "case_id": "case_513",
+      "ad_variant_id": "ad_101",
+      "requirement": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+      "decision": "approved",
+      "verified_by": "rashi",
+      "verified_on": "2026-12-28",
+      "fingerprint": "9ab6fc8abe7ee0c1341951f141996ba5aa086a6f55a7894fe9ddb8ea162ff18a"
+    },
+    {
+      "case_id": "case_579",
+      "ad_variant_id": "ad_210",
+      "requirement": "The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+      "decision": "approved",
+      "verified_by": "rashi",
+      "verified_on": "2026-12-28",
+      "fingerprint": "02e800af1dc27b5a38cd61cf2722b624103a335a83fa97f37400b3ca06d75253"
+    },
+    {
+      "case_id": "case_588",
+      "ad_variant_id": "ad_218",
+      "requirement": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+      "decision": "approved",
+      "verified_by": "rashi",
+      "verified_on": "2026-12-28",
+      "fingerprint": "eb2696b516e4bc17ae8862328b400bad5cebe1a7c93d2d18d2e2ed2de9899553"
+    }
+  ]
+}

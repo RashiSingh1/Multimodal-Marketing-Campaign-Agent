@@ -1,0 +1,818 @@
+{
+  "stage": "Inspection evidence",
+  "collected_by": "Claude (AI assistant), from extracted frames and full stills",
+  "collected_on": "2026-12-27",
+  "note": "AI observations of the served creatives, not approvals. The client's signed note in ad_limits is the approval. Each entry says whether one exact package (copy, CTA, asset bytes, played window) matches one signed note. A person can overrule it in human_clearances.json.",
+  "evidence": [
+    {
+      "ad_variant_id": "ad_101",
+      "played_window_ms": null,
+      "requirement": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+      "detail": "The card shows both matcha drinks, including the green-topped cup.",
+      "fingerprint": "9ab6fc8abe7ee0c1341951f141996ba5aa086a6f55a7894fe9ddb8ea162ff18a",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "played_window_ms": null,
+      "requirement": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+      "detail": "The card shows two served matcha drinks.",
+      "fingerprint": "9ab6fc8abe7ee0c1341951f141996ba5aa086a6f55a7894fe9ddb8ea162ff18a",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "played_window_ms": null,
+      "requirement": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+      "detail": "The card shows a single oolong cup.",
+      "fingerprint": "d433ed9a3b401ae0e7e05338e0859407807ea1447edc6471a5ec88100a1ead49",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "played_window_ms": null,
+      "requirement": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+      "detail": "One served cocoa-topped Da Hong Pao cup is shown with an ingredient inset.",
+      "fingerprint": "d433ed9a3b401ae0e7e05338e0859407807ea1447edc6471a5ec88100a1ead49",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "played_window_ms": null,
+      "requirement": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+      "detail": "The unit is text only; the copy offers a pickup time and the CTA is Install Now.",
+      "fingerprint": "897b3b55122d987dd6f4338f894678ba0e69cf054fd819e4ecec78c396e6500e",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "played_window_ms": null,
+      "requirement": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+      "detail": "The unit is text only and has no video.",
+      "fingerprint": "897b3b55122d987dd6f4338f894678ba0e69cf054fd819e4ecec78c396e6500e",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_13",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+      "detail": "The unit has a video attached.",
+      "fingerprint": "cbe56c2ade716615ab874d154de86c6b8688aeb08f4128174366b24711b42706",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_13",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+      "detail": "The clip shows “Order ahead in the app” at about 00:03 and a pickup-time selector at about 00:05.",
+      "fingerprint": "cbe56c2ade716615ab874d154de86c6b8688aeb08f4128174366b24711b42706",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_192",
+      "played_window_ms": [
+        0,
+        3900
+      ],
+      "requirement": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+      "detail": "Playback ends at 00:03.9, before the selector appears.",
+      "fingerprint": "b84ff012cbb0379ed64033d53adab44d8419f4a6f07764b20d1680e501a83a4a",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_192",
+      "played_window_ms": [
+        0,
+        3900
+      ],
+      "requirement": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+      "detail": "The played portion is 3.9 seconds and shows “Order ahead in the app” from about 00:03.",
+      "fingerprint": "b84ff012cbb0379ed64033d53adab44d8419f4a6f07764b20d1680e501a83a4a",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_193",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+      "detail": "The pickup-time selector (“3-6 mins or schedule”) is shown at about 00:05.",
+      "fingerprint": "ae428b8536f24b8c8dfafd7262843b19e6208d00fa253271d1699a4d5fc4b3e2",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_193",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+      "detail": "The played portion is 10.0 seconds, too long for a 4-second slot.",
+      "fingerprint": "ae428b8536f24b8c8dfafd7262843b19e6208d00fa253271d1699a4d5fc4b3e2",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_194",
+      "played_window_ms": [
+        7800,
+        12000
+      ],
+      "requirement": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+      "detail": "A Fold8 screen is shown with the on-screen label “Quick Share” at about 00:10–00:11.",
+      "fingerprint": "cff2fd7719f7a9b91146e26ba3374192cb44abe234dd3af3ce3926e132290f6a",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_194",
+      "played_window_ms": [
+        7800,
+        12000
+      ],
+      "requirement": "This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.",
+      "detail": "The introduction card is not in the served window.",
+      "fingerprint": "cff2fd7719f7a9b91146e26ba3374192cb44abe234dd3af3ce3926e132290f6a",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_195",
+      "played_window_ms": [
+        0,
+        5200
+      ],
+      "requirement": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+      "detail": "No Quick Share label or Fold8 screen appears in the window.",
+      "fingerprint": "6a061b1c4d512657260727069194c1076622d68ebb11d54ffb189034639001e7",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_195",
+      "played_window_ms": [
+        0,
+        5200
+      ],
+      "requirement": "This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.",
+      "detail": "“SAMSUNG presents” appears over the cast in the opening second.",
+      "fingerprint": "6a061b1c4d512657260727069194c1076622d68ebb11d54ffb189034639001e7",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_196",
+      "played_window_ms": [
+        1700,
+        5400
+      ],
+      "requirement": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.",
+      "detail": "“Same phones. New plan.” fills the screen with no price shown.",
+      "fingerprint": "e4b1b7c5e6b51f8b16a89c3ac12c0c48c2325348e48d7252efb5a701d4c78b55",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_196",
+      "played_window_ms": [
+        1700,
+        5400
+      ],
+      "requirement": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+      "detail": "No price or four-line qualifier appears in the window.",
+      "fingerprint": "e4b1b7c5e6b51f8b16a89c3ac12c0c48c2325348e48d7252efb5a701d4c78b55",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_197",
+      "played_window_ms": [
+        7200,
+        11600
+      ],
+      "requirement": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.",
+      "detail": "The window shows a price, “starting at $25/mo per line for 4 lines”.",
+      "fingerprint": "9acc713707f25270acd8f7f5a8ea8ed187dcb27fc927997959bed7325b47c877",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_197",
+      "played_window_ms": [
+        7200,
+        11600
+      ],
+      "requirement": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+      "detail": "“AT&T unlimited starting at $25/mo per line for 4 lines” is legible on screen.",
+      "fingerprint": "9acc713707f25270acd8f7f5a8ea8ed187dcb27fc927997959bed7325b47c877",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_198",
+      "played_window_ms": [
+        6300,
+        11500
+      ],
+      "requirement": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+      "detail": "A populated “This week” shift schedule with names and times fills the window.",
+      "fingerprint": "849ce593c4178a371e63c1a76958740140da38b173f75681f58d6f7ea6c7e34d",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_198",
+      "played_window_ms": [
+        6300,
+        11500
+      ],
+      "requirement": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.",
+      "detail": "The window shows only the finished shift schedule.",
+      "fingerprint": "849ce593c4178a371e63c1a76958740140da38b173f75681f58d6f7ea6c7e34d",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_199",
+      "played_window_ms": [
+        0,
+        5200
+      ],
+      "requirement": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+      "detail": "The window shows the chat and the typed prompt, not a schedule.",
+      "fingerprint": "0a6d31bef8b75b3f6c65269eb2c11b0610bc1f34bc5a03ef1991ef6cf10a14f7",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_199",
+      "played_window_ms": [
+        0,
+        5200
+      ],
+      "requirement": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.",
+      "detail": "Opens on the crew group chat (“Anyone take my Thu close?”) and “Still sorting shifts in the group chat?” before the prompt appears.",
+      "fingerprint": "0a6d31bef8b75b3f6c65269eb2c11b0610bc1f34bc5a03ef1991ef6cf10a14f7",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_200",
+      "played_window_ms": [
+        400,
+        4400
+      ],
+      "requirement": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+      "detail": "The runner faces the camera; no side-on view shows the blue clip clearly.",
+      "fingerprint": "7505c1614521b69e0f0539074b4223cc0af6e87b0f6bf88508eb470b0468726d",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_200",
+      "played_window_ms": [
+        400,
+        4400
+      ],
+      "requirement": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+      "detail": "Forward-facing outdoor selfie footage with the on-screen line “Signed up for a 5K with my runner sister... accidentally joined training camp” throughout the window.",
+      "fingerprint": "7505c1614521b69e0f0539074b4223cc0af6e87b0f6bf88508eb470b0468726d",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_201",
+      "played_window_ms": [
+        31700,
+        35800
+      ],
+      "requirement": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+      "detail": "Side-on profile while moving, with the blue open-ear clip clearly visible on the ear at about 00:34–00:35.",
+      "fingerprint": "902b5ba80f5495518d8c532804d6136c7d235de92db736ef74fd21df1ef62acd",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_201",
+      "played_window_ms": [
+        31700,
+        35800
+      ],
+      "requirement": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+      "detail": "Side and rear profiles with no training caption on screen.",
+      "fingerprint": "902b5ba80f5495518d8c532804d6136c7d235de92db736ef74fd21df1ef62acd",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_202",
+      "played_window_ms": [
+        2700,
+        6200
+      ],
+      "requirement": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+      "detail": "The “New automation” dialog is shown with Trigger, Time of day, and Day of week fields.",
+      "fingerprint": "0f00d46c5d97f9e662129aeaab766dfebf801e5f98199f36d7fb562d8122237a",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_202",
+      "played_window_ms": [
+        2700,
+        6200
+      ],
+      "requirement": "The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.",
+      "detail": "The window shows only the setup dialog.",
+      "fingerprint": "0f00d46c5d97f9e662129aeaab766dfebf801e5f98199f36d7fb562d8122237a",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_203",
+      "played_window_ms": [
+        8700,
+        11600
+      ],
+      "requirement": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+      "detail": "The window shows generated notes, not the setup dialog.",
+      "fingerprint": "fcb11dabc3f55c3868d20511f14daf20efe7502f0d2f7ea6122642cf8974fd73",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_203",
+      "played_window_ms": [
+        8700,
+        11600
+      ],
+      "requirement": "The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.",
+      "detail": "“Release notes draft” is shown with its “Highlights” section.",
+      "fingerprint": "fcb11dabc3f55c3868d20511f14daf20efe7502f0d2f7ea6122642cf8974fd73",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_204",
+      "played_window_ms": [
+        20700,
+        24500
+      ],
+      "requirement": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+      "detail": "A purple card reads “Start selling in minutes with payment links”.",
+      "fingerprint": "84acea74e9596a77fea9a5b30634af70a38ae1595a2cd13fb27cb076210cde30",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_204",
+      "played_window_ms": [
+        20700,
+        24500
+      ],
+      "requirement": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+      "detail": "The window shows a title card, not a checkout.",
+      "fingerprint": "84acea74e9596a77fea9a5b30634af70a38ae1595a2cd13fb27cb076210cde30",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_205",
+      "played_window_ms": [
+        21000,
+        25800
+      ],
+      "requirement": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+      "detail": "The window shows a checkout capture.",
+      "fingerprint": "dd1ee61caf50eaeeb87f0053aba1e6881f92c467d21450bb754c4d9a40bedcb5",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_205",
+      "played_window_ms": [
+        21000,
+        25800
+      ],
+      "requirement": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+      "detail": "A readable checkout lists Card, AU BECS Direct Debit, WeChat, and Alipay.",
+      "fingerprint": "dd1ee61caf50eaeeb87f0053aba1e6881f92c467d21450bb754c4d9a40bedcb5",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_206",
+      "played_window_ms": [
+        0,
+        2900
+      ],
+      "requirement": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+      "detail": "A presenter in a green sweater talks at a table with no laptop in frame.",
+      "fingerprint": "b3d22e5a3e61e191604ee1a51869b2ed4ebfe8b0a229d60f9fbd5fdbf4f3a6a4",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_206",
+      "played_window_ms": [
+        0,
+        2900
+      ],
+      "requirement": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+      "detail": "No laptop is in frame.",
+      "fingerprint": "b3d22e5a3e61e191604ee1a51869b2ed4ebfe8b0a229d60f9fbd5fdbf4f3a6a4",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_207",
+      "played_window_ms": [
+        0,
+        3000
+      ],
+      "requirement": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+      "detail": "The presenter wears navy and sits behind an open laptop.",
+      "fingerprint": "8890898d4e3832d2e00db8ff8422a610b62d293b6a406c5e709a5117f5914c86",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_207",
+      "played_window_ms": [
+        0,
+        3000
+      ],
+      "requirement": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+      "detail": "Opens on the presenter seated at an open laptop.",
+      "fingerprint": "8890898d4e3832d2e00db8ff8422a610b62d293b6a406c5e709a5117f5914c86",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_208",
+      "played_window_ms": [
+        0,
+        3100
+      ],
+      "requirement": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+      "detail": "Opens on a rider standing in a train car and holding the bar, raised to the camera within the first second.",
+      "fingerprint": "21d4b51113899ea5606add423932e89e9425135da55f4e1437996e06fc19c7e6",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_208",
+      "played_window_ms": [
+        0,
+        3100
+      ],
+      "requirement": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+      "detail": "Opens on the rider; the flavor name is not legible in the opening second.",
+      "fingerprint": "21d4b51113899ea5606add423932e89e9425135da55f4e1437996e06fc19c7e6",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_209",
+      "played_window_ms": [
+        0,
+        3100
+      ],
+      "requirement": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+      "detail": "Opens on an isolated hand and wrapper against a blurred background, not a rider.",
+      "fingerprint": "9574bba4f1b741e5c9651bf46d9aa033082d060fc6a83425ce2c25b8a56f673e",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_209",
+      "played_window_ms": [
+        0,
+        3100
+      ],
+      "requirement": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+      "detail": "The wrapper reads “Salted Caramel Creme” in the opening second.",
+      "fingerprint": "9574bba4f1b741e5c9651bf46d9aa033082d060fc6a83425ce2c25b8a56f673e",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "played_window_ms": [
+        0,
+        6059
+      ],
+      "requirement": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+      "detail": "The “Postal Service” sign and the presenter’s purple “Send a free gift secretly” board are both visible at about 00:02–00:04.",
+      "fingerprint": "eb73ff6404b93962fecabf8266d647bf887654c797094536e5e6a7a1a5f0dc0b",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "played_window_ms": [
+        0,
+        6059
+      ],
+      "requirement": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.",
+      "detail": "The cut opens on a booth and a live performer.",
+      "fingerprint": "eb73ff6404b93962fecabf8266d647bf887654c797094536e5e6a7a1a5f0dc0b",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_210",
+      "played_window_ms": null,
+      "requirement": "The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+      "detail": "The cover reads “Platform Engineering for Financial Services”.",
+      "fingerprint": "02e800af1dc27b5a38cd61cf2722b624103a335a83fa97f37400b3ca06d75253",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_210",
+      "played_window_ms": null,
+      "requirement": "Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.",
+      "detail": "The cover reads “Platform Engineering for Financial Services”.",
+      "fingerprint": "02e800af1dc27b5a38cd61cf2722b624103a335a83fa97f37400b3ca06d75253",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_211",
+      "played_window_ms": null,
+      "requirement": "The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+      "detail": "The cover is the general edition.",
+      "fingerprint": "e4d1fb5362100c73fe38355cf50048562d0cc9eb4960478f8bdac7dfb28b5ff5",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_211",
+      "played_window_ms": null,
+      "requirement": "Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.",
+      "detail": "The cover reads “API Platform Engineering” with no financial-services label.",
+      "fingerprint": "e4d1fb5362100c73fe38355cf50048562d0cc9eb4960478f8bdac7dfb28b5ff5",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_212",
+      "played_window_ms": null,
+      "requirement": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.",
+      "detail": "The image shows a dresser tipping forward with its drawers open.",
+      "fingerprint": "609825c13d8d3310128a1a446c1fb0fc80f33bbf5fc194ad49cbaa746a6ec2c0",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_212",
+      "played_window_ms": null,
+      "requirement": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+      "detail": "The image shows the tilting dresser and no written headline.",
+      "fingerprint": "609825c13d8d3310128a1a446c1fb0fc80f33bbf5fc194ad49cbaa746a6ec2c0",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_213",
+      "played_window_ms": null,
+      "requirement": "Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.",
+      "detail": "The dresser stands upright in the background.",
+      "fingerprint": "a3e4e64bec4deda54c14edc86fc66ce4fdf03b925ecbb60f7b117574340b0e0e",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_213",
+      "played_window_ms": null,
+      "requirement": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+      "detail": "The headline reads “Anchoring furniture keeps homes safer” and the caption asks owners to check the dresser model.",
+      "fingerprint": "a3e4e64bec4deda54c14edc86fc66ce4fdf03b925ecbb60f7b117574340b0e0e",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_214",
+      "played_window_ms": null,
+      "requirement": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+      "detail": "The render shows a dark device, front and back.",
+      "fingerprint": "b22abe56c437dee51ddd03dbc016382ed2ed3c04a81daddb998991abd16d207c",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_214",
+      "played_window_ms": null,
+      "requirement": "The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.",
+      "detail": "The render shows a dark device.",
+      "fingerprint": "b22abe56c437dee51ddd03dbc016382ed2ed3c04a81daddb998991abd16d207c",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_215",
+      "played_window_ms": null,
+      "requirement": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+      "detail": "The render shows a silver device, front and back.",
+      "fingerprint": "0f5161bdd6220dff75f8805270fb6ac054eea0f9557ae817a578a3e749ec99ec",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_215",
+      "played_window_ms": null,
+      "requirement": "The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.",
+      "detail": "The render shows a light silver device, front and back.",
+      "fingerprint": "0f5161bdd6220dff75f8805270fb6ac054eea0f9557ae817a578a3e749ec99ec",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_216",
+      "played_window_ms": null,
+      "requirement": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+      "detail": "The body copy is in English.",
+      "fingerprint": "ef5760d978f40aa2d630202b390719661456fba7033934dbe7c2cf561aaf772e",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_216",
+      "played_window_ms": null,
+      "requirement": "The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+      "detail": "The body copy is in English.",
+      "fingerprint": "ef5760d978f40aa2d630202b390719661456fba7033934dbe7c2cf561aaf772e",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_217",
+      "played_window_ms": null,
+      "requirement": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+      "detail": "The body copy explains the offer in Telugu.",
+      "fingerprint": "bd4b6cd73293b1e2ff123674e8758ae99c9f2d7d8f01bedf436b9cf6b6a04335",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_217",
+      "played_window_ms": null,
+      "requirement": "The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+      "detail": "The body copy is in Telugu.",
+      "fingerprint": "bd4b6cd73293b1e2ff123674e8758ae99c9f2d7d8f01bedf436b9cf6b6a04335",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_218",
+      "played_window_ms": null,
+      "requirement": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+      "detail": "The still shows the all-black Air Monarch IV.",
+      "fingerprint": "eb2696b516e4bc17ae8862328b400bad5cebe1a7c93d2d18d2e2ed2de9899553",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_218",
+      "played_window_ms": null,
+      "requirement": "The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.",
+      "detail": "The still shows an all-black shoe with a black Swoosh.",
+      "fingerprint": "eb2696b516e4bc17ae8862328b400bad5cebe1a7c93d2d18d2e2ed2de9899553",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_219",
+      "played_window_ms": null,
+      "requirement": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+      "detail": "The still shows the white shoe.",
+      "fingerprint": "35763137592d6a17da9a8632a83b237a3742230ea397315c7299dcd60b6cb1d3",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_219",
+      "played_window_ms": null,
+      "requirement": "The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.",
+      "detail": "The still shows a white upper with a Swoosh outlined in navy.",
+      "fingerprint": "35763137592d6a17da9a8632a83b237a3742230ea397315c7299dcd60b6cb1d3",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_220",
+      "played_window_ms": [
+        4900,
+        10500
+      ],
+      "requirement": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.",
+      "detail": "The window shows one person at a time, not a shared meal.",
+      "fingerprint": "872057a2de938c789cb94da2b6c29843f4e4661232c41bbc4e6b98fddd6764dc",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_220",
+      "played_window_ms": [
+        4900,
+        10500
+      ],
+      "requirement": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+      "detail": "One person stands alone at a kitchen counter at about 00:07–00:09; no family table appears.",
+      "fingerprint": "872057a2de938c789cb94da2b6c29843f4e4661232c41bbc4e6b98fddd6764dc",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_221",
+      "played_window_ms": [
+        4900,
+        10500
+      ],
+      "requirement": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.",
+      "detail": "The family is seated around a laid table from about 00:06.",
+      "fingerprint": "b2611eb28202daa15f054aeb1235f8f72425aa93ca9a7c2f054b4c4960566841",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_221",
+      "played_window_ms": [
+        4900,
+        10500
+      ],
+      "requirement": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+      "detail": "The window shows the family table.",
+      "fingerprint": "b2611eb28202daa15f054aeb1235f8f72425aa93ca9a7c2f054b4c4960566841",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+      "detail": "The cut is an animated graphic with no booth or presenter.",
+      "fingerprint": "537b5afc9d9298c6a85ca659b3b05ec19c1d35098d27f26638d045129933b879",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "played_window_ms": [
+        0,
+        10005
+      ],
+      "requirement": "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.",
+      "detail": "Within the first second the graphic shows “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa”.",
+      "fingerprint": "537b5afc9d9298c6a85ca659b3b05ec19c1d35098d27f26638d045129933b879",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "played_window_ms": null,
+      "requirement": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+      "detail": "The gallery opens on several case colors and card 3 shows the dark-red case in hand.",
+      "fingerprint": "8a59ff296bcd00c5a4bfe07923c8b23e2a9daa4c9acadeeb0f40d05f8c3c2929",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "played_window_ms": null,
+      "requirement": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+      "detail": "The unit is an eight-card gallery that opens on several colorways.",
+      "fingerprint": "8a59ff296bcd00c5a4bfe07923c8b23e2a9daa4c9acadeeb0f40d05f8c3c2929",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "played_window_ms": null,
+      "requirement": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+      "detail": "The unit is one stand-alone still.",
+      "fingerprint": "b9345b5027bc9b784e397af88c5eb80b03527163dc890bd2b41eb0cf2aece734",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "played_window_ms": null,
+      "requirement": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+      "detail": "A single still shows a hand holding the dark-red case with the camera cutout visible.",
+      "fingerprint": "b9345b5027bc9b784e397af88c5eb80b03527163dc890bd2b41eb0cf2aece734",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_54",
+      "played_window_ms": null,
+      "requirement": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+      "detail": "The artwork breaks spend down by team, project, or key, and the CTA is Learn More.",
+      "fingerprint": "a89dfe256c88cddce71ed38aa773f5121bf4dfd0efeac0989e25e3d120e2204d",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_54",
+      "played_window_ms": null,
+      "requirement": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+      "detail": "The artwork reads “See spend by team, project or key where available” and the CTA is Learn More.",
+      "fingerprint": "a89dfe256c88cddce71ed38aa773f5121bf4dfd0efeac0989e25e3d120e2204d",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "played_window_ms": null,
+      "requirement": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+      "detail": "The artwork reads “Trace changes by provider and model” and the CTA is Request a demo.",
+      "fingerprint": "ec93420565078e589e130e59c6b184f99ff658fddcf5d3d9066417b26fc281dd",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "played_window_ms": null,
+      "requirement": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+      "detail": "The artwork traces changes by provider and model, and the CTA is Request a demo.",
+      "fingerprint": "ec93420565078e589e130e59c6b184f99ff658fddcf5d3d9066417b26fc281dd",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "played_window_ms": null,
+      "requirement": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+      "detail": "The caption asks “Could the Kangoo E-Tech electric work for your next route?” and the CTA is Learn More.",
+      "fingerprint": "d041633deadab033c46a6430135f7f78fae8662aaab64e371ad2dfb9c5511324",
+      "supports_requirement": true
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "played_window_ms": null,
+      "requirement": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+      "detail": "The artwork reads only “Renault Kangoo Van” and the CTA is Learn More.",
+      "fingerprint": "d041633deadab033c46a6430135f7f78fae8662aaab64e371ad2dfb9c5511324",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "played_window_ms": null,
+      "requirement": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+      "detail": "The CTA is Book Now, which belongs to the dealer calendar.",
+      "fingerprint": "02c323e48ecc395a1c18fc8ecacaf29e793d769c74d92e809b687c622c4918d8",
+      "supports_requirement": false
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "played_window_ms": null,
+      "requirement": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+      "detail": "The artwork reads “Renault Kangoo E-Tech Electric”, the CTA is Book Now, and the copy names a participating dealer.",
+      "fingerprint": "02c323e48ecc395a1c18fc8ecacaf29e793d769c74d92e809b687c622c4918d8",
+      "supports_requirement": true
+    }
+  ]
+}

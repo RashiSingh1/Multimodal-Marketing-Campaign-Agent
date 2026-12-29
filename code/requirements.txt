@@ -1,0 +1,9 @@
+# Core pipeline: Python 3.12+ standard library plus python-dotenv.
+python-dotenv>=1.0.0
+
+# Optional Gemini creative inspection. Verified with 3.12.0; response_json_schema
+# needs a recent release.
+google-genai>=1.40,<4
+
+# Tests
+pytest>=8

@@ -1,0 +1,19 @@
+{
+  "note": "What was seen in assets that a rule or request turns on. Facts only: no advice and no decisions. Keyed by file hash, so a changed file has no entry and is reported as uninspected.",
+  "assets": {
+    "2ac05aa5357c7cbc24c51e39e489ca95f87fa4299b39242773f5fce6fa94cf84": {
+      "visible_address": "Plot No. 29, Gutta No. 170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra 431136",
+      "address_city": "Sambhajinagar",
+      "top_crop_percent_that_hides_address": 76
+    },
+    "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23": {
+      "moments": [
+        {
+          "window": "00:03–00:04",
+          "shot": "phone shot",
+          "on_screen": "Order ahead in the app."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "note": "What an AI assistant saw in each still. Used only to write creative briefs, never to fund an ad. Each entry is ignored if the file changes.",
+  "assets": {
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+      "subject": "a white Renault Kangoo E-Tech electric van",
+      "seen": "A white van parked alone on a street beside a blue brick building, with the model name top left and the Renault logo.",
+      "borrow": null,
+      "sha256": "5f5dc21e8c6925dad8cd04a84ce4e2d41fc129476507396210f61b27bc8a14ae"
+    },
+    "media/renault/discover-kangoo-28046608111677272.jpg": {
+      "subject": "a white Renault Kangoo van",
+      "seen": "A white van on a plain grey studio background, with the model name top left and the Renault logo.",
+      "borrow": null,
+      "sha256": "fe24acda3831e505153c723d89e9e56fa6adddc9e090254ba65a2d2d8404466b"
+    },
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+      "subject": "an electric van in use on a delivery",
+      "seen": "Two people hand over goods beside a parked van. Its rear doors are open and stacked boxes are lit inside. The headline is about charging before work.",
+      "borrow": "the van in use: rear doors open, stacked boxes inside, and two people handing over goods outside a shopfront",
+      "sha256": "80d3f98ee75ce4d4fa4b71cf8deee248966c7fd0279ff36cbbb6a1424ac9dcde"
+    },
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+      "subject": "an orange pickup truck",
+      "seen": "A pickup stands alone in front of misty mountains, above a large headline about a 72-hour test drive.",
+      "borrow": null,
+      "sha256": "a2c0f2e9db3a343a229702acd63eec41c26b1064ea705d48218886d8cbf7944f"
+    }
+  }
+}
