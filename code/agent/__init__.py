@@ -1,5 +1,3 @@
-"""Campaign-agent orchestration and bounded evidence tools."""
-
 from importlib import import_module
 
 _EXPORTS = {
